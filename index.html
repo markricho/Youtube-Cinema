@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Viewing Schedule</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>YouTube Viewing Schedule</h1>
+            <p>Plan your YouTube watching like a cinema schedule</p>
+            <div class="week-navigation">
+                <button id="prevWeek" class="week-btn">&larr; Previous Week</button>
+                <span id="currentWeekDisplay" class="current-week">This Week</span>
+                <button id="nextWeek" class="week-btn">Next Week &rarr;</button>
+            </div>
+        </header>
+
+        <div class="add-video">
+            <h2>Add a Video to Schedule</h2>
+            <div class="help-text">
+                💡 <strong>Tip:</strong> Drag videos to reschedule them. Click videos to watch, edit to change details.
+            </div>
+            <form id="addVideoForm">
+                <input type="url" id="videoUrl" placeholder="YouTube Video URL" required>
+                <select id="categorySelect" required>
+                    <option value="">Select Category</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="informative">Informative</option>
+                    <option value="sports">Sports</option>
+                    <option value="music">Music</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="educational">Educational</option>
+                    <option value="news">News</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="daySelect" required>
+                    <option value="">Select Day</option>
+                    <option value="monday">Monday</option>
+                    <option value="tuesday">Tuesday</option>
+                    <option value="wednesday">Wednesday</option>
+                    <option value="thursday">Thursday</option>
+                    <option value="friday">Friday</option>
+                    <option value="saturday">Saturday</option>
+                    <option value="sunday">Sunday</option>
+                </select>
+                <select id="timeSelect" required>
+                    <option value="">Select Time</option>
+                    <option value="08:00">8:00 AM</option>
+                    <option value="09:00">9:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="13:00">1:00 PM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="16:00">4:00 PM</option>
+                    <option value="17:00">5:00 PM</option>
+                    <option value="18:00">6:00 PM</option>
+                    <option value="19:00">7:00 PM</option>
+                    <option value="20:00">8:00 PM</option>
+                    <option value="21:00">9:00 PM</option>
+                    <option value="22:00">10:00 PM</option>
+                </select>
+                <button type="submit">Add Video</button>
+            </form>
+        </div>
+
+        <div class="schedule">
+            <h2>Your Weekly Schedule</h2>
+            <div class="schedule-grid" id="scheduleGrid">
+                <!-- Schedule will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="videoPlayer"></div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content edit-modal">
+            <span class="close edit-close">&times;</span>
+            <h3>Edit Video</h3>
+            <form id="editVideoForm">
+                <div class="form-group">
+                    <label for="editTitle">Title:</label>
+                    <input type="text" id="editTitle" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="editCategory">Category:</label>
+                    <select id="editCategory">
+                        <option value="entertainment">Entertainment</option>
+                        <option value="informative">Informative</option>
+                        <option value="sports">Sports</option>
+                        <option value="music">Music</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="educational">Educational</option>
+                        <option value="news">News</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editDay">Day:</label>
+                    <select id="editDay">
+                        <option value="monday">Monday</option>
+                        <option value="tuesday">Tuesday</option>
+                        <option value="wednesday">Wednesday</option>
+                        <option value="thursday">Thursday</option>
+                        <option value="friday">Friday</option>
+                        <option value="saturday">Saturday</option>
+                        <option value="sunday">Sunday</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editTime">Time:</label>
+                    <select id="editTime">
+                        <option value="08:00">8:00 AM</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                        <option value="22:00">10:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelEdit">Cancel</button>
+                    <button type="submit">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
